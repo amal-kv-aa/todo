@@ -40,7 +40,7 @@ const mapsUrl = mapsDirectionsUrl();
       <div class="person">
         <p class="person-role">Groom</p>
         <h3 class="person-name">{groom.fullName}</h3>
-        <p class="person-parents">{groom.parents}</p>
+        {groom.parents && <p class="person-parents">{groom.parents}</p>}
         {groom.family && <p class="person-family">{groom.family}</p>}
       </div>
 
@@ -55,7 +55,7 @@ const mapsUrl = mapsDirectionsUrl();
       <div class="person">
         <p class="person-role">Bride</p>
         <h3 class="person-name">{bride.fullName}</h3>
-        <p class="person-parents">{bride.parents}</p>
+        {bride.parents && <p class="person-parents">{bride.parents}</p>}
         {bride.family && <p class="person-family">{bride.family}</p>}
       </div>
     </article>

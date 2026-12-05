@@ -88,57 +88,52 @@ export interface WeddingConfig {
 }
 
 export const wedding: WeddingConfig = {
-  siteTitle: 'Govind & Pooja — Wedding Invitation',
+  siteTitle: 'Muhammed Aslam & Shahanaz — Wedding Invitation',
 
   couple: {
     groom: {
-      firstName: 'Govind',
-      fullName: 'Chi. Govind',
-      parents: 'Son of Smt. Veena & Sri. M.R. Sreenivas Bhat',
-      family:
-        'Grandson of late Smt. Sunandha Bai & late M.V. Ramachandra Bhat, Kochi · Grandson of Smt. Nalini Prabhu & late Sri. C. Rajagopala Prabhu, Kozhikode',
+      firstName: 'Aslam',
+      fullName: 'Muhammed Aslam',
+      parents: '',
+      family: '',
     },
     bride: {
-      firstName: 'Pooja',
-      fullName: 'Chi. Sou. Pooja',
-      parents: 'D/o Smt. Beena Jose & Sri. P.U. Jose',
-      family: 'Parekkudiyil House, Moolankave P.O, Sulthan Bathery, Wayanad, Kerala',
+      firstName: 'Shahanaz',
+      fullName: 'Shahanaz',
+      parents: '',
+      family: '',
     },
   },
 
   tagline:
-    'Smt. Sandhya & Sri. M.R. Premachandra Bhat cordially invite you and your family for the wedding ceremony',
+    'Together with our families we request the honor of your presence at the wedding ceremony of',
 
-  // Sunday, December 6, 2026 · 11:35 AM to 12:15 PM IST (Kumbha Lagham)
-  dateISO: '2026-12-06T11:35:00+05:30',
-  endISO: '2026-12-06T12:15:00+05:30',
-  timeLabel: '11:35 AM to 12:15 PM',
+  // Sunday, December 20, 2026 · 11:00 AM IST
+  dateISO: '2026-12-20T11:00:00+05:30',
+  endISO: '2026-12-20T14:00:00+05:30',
+  timeLabel: '11:00 AM',
 
   venue: {
-    name: 'Sri. Sukratheendra Kalamandir',
-    address: 'Kozhikode',
+    name: 'Cholayil Auditorium',
+    address: 'Meenangadi',
     photo: '',
     note: 'We would be delighted to have you join us for the ceremony.',
   },
 
-  extraDetails: [
-    { label: 'Muhurtham', value: '11:35 AM to 12:15 PM (Kumbha Lagham)' },
-    { label: 'RSVP', value: '+91 90484 11097' },
-  ],
+  extraDetails: [],
 
   footerQuote:
     'Two lives, two hearts, joined together in friendship, united forever in love.',
 
-  footerRegards:
-    'With warm regards, Smt. Sandhya & Sri. M.R. Premachandra Bhat and Family',
+  footerRegards: '',
 
   welcomeMessage:
-    'Smt. Sandhya & Sri. M.R. Premachandra Bhat cordially invite you and your family for the wedding ceremony of Govind & Pooja. Your presence is our greatest blessing.',
+    'Together with our families we request the honor of your presence at the wedding ceremony of Muhammed Aslam & Shahanaz, In Sha Allah.',
 
   invitationMessage:
-    'Your presence is our greatest blessing. Presents in blessings only.',
+    'Together with our families we request the honor of your presence at the wedding ceremony.',
 
-  cardBlessing: '|| Shree Kula Devatha Prasanna ||',
+  cardBlessing: 'In the name of Allah, the Most Gracious & the Most Merciful',
 
   music: {
     src: '/music/audio_wedding.mp3',

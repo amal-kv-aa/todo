@@ -179,7 +179,7 @@ function initPageFlip(onEnterInvitation: () => void) {
     // Fire music on this user gesture (must stay synchronous).
     onEnterInvitation();
 
-    // Light the diya first — class triggers the halo / flame / sparks keyframes.
+    // Brief pressed state before the flip.
     openBtn?.classList.add('is-lighting');
 
     // After the ignition plays, uncover the invitation and flip the page.
