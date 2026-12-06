@@ -257,7 +257,7 @@ const { groom, bride } = wedding.couple;
   }
   .blessing {
     font-family: var(--font-serif);
-    font-weight: 900;
+    font-weight: 700;
     font-size: clamp(0.6rem, 2.3vw, 0.76rem);
     letter-spacing: 0.06em;
     overflow-wrap: anywhere;
@@ -274,7 +274,7 @@ const { groom, bride } = wedding.couple;
      below — reads as its own measured line of greeting. */
   .invite-line {
     font-family: var(--font-body);
-    font-weight: 600;
+    font-weight: 500;
     font-size: clamp(0.64rem, 2.1vw, 0.76rem);
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -296,6 +296,7 @@ const { groom, bride } = wedding.couple;
   .name {
     font-family: var(--font-script);
     font-weight: 400;
+    font-style: normal;
     /* Hero of the cover — generous on larger phones while still fitting
        in a single mobile viewport without scrolling. */
     font-size: clamp(26px, 8vw, 44px);
@@ -335,10 +336,32 @@ const { groom, bride } = wedding.couple;
   /* Names and ampersand in gold. */
   .name.silver-glaze,
   .amp.silver-glaze {
-    background: none;
-    color: #000000;
-    -webkit-text-fill-color: #000000;
-    animation: none;
+    -webkit-text-stroke: 0.3px #B8892B;
+    color: #B8892B;
+    background: linear-gradient(
+      100deg,
+      #B8892B 35%,
+      #F3D58A 50%,
+      #B8892B 65%
+    );
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: name-shade 4s ease-in-out infinite;
+  }
+  /* Soft light sweep passing through the names. */
+  @keyframes name-shade {
+    0%   { background-position: 100% 0; }
+    60%, 100% { background-position: 0% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .name.silver-glaze, .amp.silver-glaze {
+      animation: none;
+      background: none;
+      -webkit-text-fill-color: #B8892B;
+    }
   }
 
   /* Info pills */
@@ -363,7 +386,7 @@ const { groom, bride } = wedding.couple;
     border-radius: 18px;
     color: #000000;
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 500;
     /* white translucent glass, matching the text cards */
     background: rgba(255, 255, 255, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.5);
@@ -437,12 +460,12 @@ const { groom, bride } = wedding.couple;
   }
 
   .open-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 17px;
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: 26px;
     line-height: 1.1;
     color: #000;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
     transition: color 0.35s ease;
   }
   /* Tap animation: black fill grows from the centre point, horizontally and
@@ -452,13 +475,13 @@ const { groom, bride } = wedding.couple;
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: #000000;
+    background: #B8892B;
     clip-path: ellipse(0% 0% at 50% 50%);
     pointer-events: none;
   }
   .open-btn.is-lighting {
     animation: none;
-    border-color: #000000;
+    border-color: #B8892B;
   }
   .open-btn.is-lighting::before {
     animation: open-btn-fill 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
