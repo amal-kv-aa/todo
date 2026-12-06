@@ -11,23 +11,31 @@ const { minimal = false } = Astro.props;
 <div class={`countdown ${minimal ? 'countdown--minimal' : ''}`} data-target={weddingDate.iso} aria-live="polite">
   <div class="cd-row" data-cd-live>
     <div class="cd-cell">
-      <div class="cd-box"><span class="cd-val" data-days>00</span></div>
-      <span class="cd-lab">Days</span>
+      <div class="cd-box">
+        <span class="cd-val" data-days>00</span>
+        <span class="cd-lab">Days</span>
+      </div>
     </div>
     <span class="cd-sep">:</span>
     <div class="cd-cell">
-      <div class="cd-box"><span class="cd-val" data-hours>00</span></div>
-      <span class="cd-lab">Hours</span>
+      <div class="cd-box">
+        <span class="cd-val" data-hours>00</span>
+        <span class="cd-lab">Hours</span>
+      </div>
     </div>
     <span class="cd-sep">:</span>
     <div class="cd-cell">
-      <div class="cd-box"><span class="cd-val" data-minutes>00</span></div>
-      <span class="cd-lab">Minutes</span>
+      <div class="cd-box">
+        <span class="cd-val" data-minutes>00</span>
+        <span class="cd-lab">Minutes</span>
+      </div>
     </div>
     <span class="cd-sep">:</span>
     <div class="cd-cell">
-      <div class="cd-box"><span class="cd-val" data-seconds>00</span></div>
-      <span class="cd-lab">Seconds</span>
+      <div class="cd-box">
+        <span class="cd-val" data-seconds>00</span>
+        <span class="cd-lab">Seconds</span>
+      </div>
     </div>
   </div>
 
@@ -59,9 +67,11 @@ const { minimal = false } = Astro.props;
     align-items: center;
   }
   .cd-box {
-    width: 60px;
-    height: 60px;
+    width: 64px;
+    height: 74px;
     border-radius: 16px;
+    flex-direction: column;
+    gap: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -72,7 +82,7 @@ const { minimal = false } = Astro.props;
     -webkit-backdrop-filter: blur(14px) saturate(160%);
   }
   @media (min-width: 420px) {
-    .cd-box { width: 70px; height: 70px; }
+    .cd-box { width: 74px; height: 84px; }
   }
 
   .cd-val {
@@ -88,21 +98,21 @@ const { minimal = false } = Astro.props;
     .cd-val { font-size: 2rem; }
   }
   .cd-lab {
-    font-size: 11px;
+    font-size: 9px;
     color: #000000;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     font-weight: 600;
-    margin-top: 5px;
+    line-height: 1;
   }
   @media (min-width: 420px) {
-    .cd-lab { font-size: 11px; }
+    .cd-lab { font-size: 10px; }
   }
   .cd-sep {
     color: rgba(60, 60, 60, 0.6);
     font-family: var(--font-serif);
     font-size: 1rem;
-    margin-bottom: 16px;
+    margin-bottom: 0;
     user-select: none;
   }
 
