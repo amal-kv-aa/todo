@@ -256,12 +256,13 @@ const { groom, bride } = wedding.couple;
     padding: 0 4px;
   }
   .blessing {
-    font-family: var(--font-serif);
+    font-family: var(--font-soft);
+    font-style: italic;
     font-weight: 700;
     font-size: clamp(0.6rem, 2.3vw, 0.76rem);
     letter-spacing: 0.06em;
-    overflow-wrap: anywhere;
     text-transform: uppercase;
+    overflow-wrap: anywhere;
     color: #000000;
     line-height: 1.5;
     text-align: center;
@@ -273,10 +274,11 @@ const { groom, bride } = wedding.couple;
      margin so it isn't cramped against the bride name above or the pills
      below — reads as its own measured line of greeting. */
   .invite-line {
-    font-family: var(--font-body);
-    font-weight: 500;
+    font-family: var(--font-soft);
+    font-style: italic;
+    font-weight: 600;
     font-size: clamp(0.64rem, 2.1vw, 0.76rem);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #000000;
     line-height: 1.5;
@@ -377,6 +379,8 @@ const { groom, bride } = wedding.couple;
     gap: 8px;
   }
   .info-pill {
+    font-family: var(--font-soft);
+    font-style: italic;
     height: 52px;
     display: flex;
     align-items: center;
