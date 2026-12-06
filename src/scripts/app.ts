@@ -143,11 +143,9 @@ function initMusic(runtime: Runtime) {
     onEnter(): Promise<void> {
       // Already playing (from autoplay or earlier interaction) — nothing to do.
       if (controller.isPlaying()) return Promise.resolve();
-      // Respect a previously chosen "off" preference.
-      if (getPref() === 'off') {
-        reflect(false);
-        return Promise.resolve();
-      }
+      // Tapping "enter" is an explicit gesture, so always start the music here,
+      // even if a stale "off" preference was saved from an earlier visit.
+      // The music toggle still lets the guest mute it afterwards.
       // Fire play() synchronously — this is the critical line for mobile
       // autoplay policies. Any await before here would break gesture attribution.
       return controller.play().then(() => {
