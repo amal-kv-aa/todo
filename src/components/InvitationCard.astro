@@ -5,7 +5,7 @@ import { weddingDate } from '../data/format';
 const { groom, bride } = wedding.couple;
 
 const cardData = {
-  eyebrow: 'Together with their families, we invite you to the wedding of',
+  eyebrow: 'Together with their families, we invite you to the ceremony of',
   groom: groom.fullName,
   bride: bride.fullName,
   groomParents: groom.parents,
@@ -19,12 +19,12 @@ const cardData = {
   venueAddress: wedding.venue.address,
   message: wedding.invitationMessage,
   blessing: wedding.cardBlessing ?? '',
-  fileName: `${groom.firstName}-and-${bride.firstName}-wedding-invitation`,
+  fileName: `${groom.firstName}-and-${bride.firstName}-ceremony-invitation`,
 };
 ---
 
 <article class="inv-card liquid-glass-gold reveal" aria-labelledby="card-heading">
-  <h4 id="card-heading" class="ic-title">Wedding Invitation Card</h4>
+  <h4 id="card-heading" class="ic-title">Ceremony Invitation Card</h4>
   <p class="ic-sub">Download the official invitation card</p>
 
   <!-- Live preview card (also used as the download canvas source) -->

@@ -82,7 +82,7 @@ body {
   inset: 0;
   z-index: -1;
   background-color: var(--cream);
-  background-image: url('/bg/frame-bg.png');
+  background-image: url('/bg/frame-bg.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -90,7 +90,7 @@ body {
 }
 
 /* ── App loader ────────────────────────────────────────────────────────
-   Covers the whole viewport in cream until frame-bg.png is decoded, so
+   Covers the whole viewport in cream until frame-bg.jpg is decoded, so
    guests see a quiet brand-matching loading state rather than naked
    text while the painted backdrop downloads. */
 .app-loader {

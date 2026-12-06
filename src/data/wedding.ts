@@ -88,25 +88,25 @@ export interface WeddingConfig {
 }
 
 export const wedding: WeddingConfig = {
-  siteTitle: 'Muhammed Aslam & Shahanaz — Wedding Invitation',
+  siteTitle: 'Fidha Sherin P & Muhammad VK — Ceremony Invitation',
 
   couple: {
     groom: {
-      firstName: 'Aslam',
-      fullName: 'Muhammed Aslam',
-      parents: '',
+      firstName: 'Muhammad',
+      fullName: 'Muhammad VK',
+      parents: 'S/o Firos V K & Hyrunnisa K V',
       family: '',
     },
     bride: {
-      firstName: 'Shahanaz',
-      fullName: 'Shahanaz',
+      firstName: 'Fidha',
+      fullName: 'Fidha Sherin P',
       parents: '',
       family: '',
     },
   },
 
   tagline:
-    'Together with our families we request the honor of your presence at the wedding ceremony of',
+    'Together with our families we request the honor of your presence at the ceremony of',
 
   // Sunday, December 20, 2026 · 11:00 AM IST
   dateISO: '2026-12-20T11:00:00+05:30',
@@ -128,15 +128,15 @@ export const wedding: WeddingConfig = {
   footerRegards: '',
 
   welcomeMessage:
-    'Together with our families we request the honor of your presence at the wedding ceremony of Muhammed Aslam & Shahanaz, In Sha Allah.',
+    'Together with our families we request the honor of your presence at the ceremony of Fidha Sherin P & Muhammad VK, In Sha Allah.',
 
   invitationMessage:
-    'Together with our families we request the honor of your presence at the wedding ceremony.',
+    'Together with our families we request the honor of your presence at the ceremony.',
 
   cardBlessing: 'In the name of Allah, the Most Gracious & the Most Merciful',
 
   music: {
-    src: '/music/audio_wedding.mp3',
+    src: '/music/bg_audio.wav',
     volume: 0.35,
   },
 };

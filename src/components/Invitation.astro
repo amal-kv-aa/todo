@@ -3,13 +3,12 @@ import { wedding } from '../data/wedding';
 import { weddingDate, mapsDirectionsUrl } from '../data/format';
 import AddToCalendar from './AddToCalendar.astro';
 import InvitationCard from './InvitationCard.astro';
-import Rsvp from './Rsvp.astro';
 
 const { groom, bride } = wedding.couple;
 const mapsUrl = mapsDirectionsUrl();
 ---
 
-<section class="invitation custom-scrollbar" id="invitation" aria-label="Wedding invitation" hidden>
+<section class="invitation custom-scrollbar" id="invitation" aria-label="Ceremony invitation" hidden>
   <div class="inv-backbar">
     <button class="back-btn glass-pill" data-back-btn type="button" aria-label="Go back to cover page">
       ← Cover Page
@@ -66,14 +65,14 @@ const mapsUrl = mapsDirectionsUrl();
     <!-- Wedding Celebrations -->
     <section class="celebrations reveal" aria-labelledby="celebrations-heading">
       <div class="cel-title glass-pane">
-        <h3 id="celebrations-heading">Wedding Celebrations</h3>
+        <h3 id="celebrations-heading">Ceremony Celebrations</h3>
         <p>Schedule and venue details for our ceremonies</p>
       </div>
 
       <article class="cel-card liquid-glass-gold">
         <div class="cel-top">
           <div class="cel-top-info">
-            <span class="cel-badge">Wedding Ceremony</span>
+            <span class="cel-badge">Ceremony</span>
             <h4 class="cel-venue">{wedding.venue.name}</h4>
             <p class="cel-addr">{wedding.venue.address}</p>
           </div>
@@ -116,9 +115,6 @@ const mapsUrl = mapsDirectionsUrl();
 
     <!-- Invitation Card -->
     <InvitationCard />
-
-    <!-- RSVP (functionality preserved) -->
-    <Rsvp />
 
     <!-- Footer -->
     <footer class="inv-foot glass-pane reveal">
