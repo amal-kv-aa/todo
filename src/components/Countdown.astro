@@ -80,7 +80,7 @@ const { minimal = false } = Astro.props;
   .cd-val {
     font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 1.7rem;
+    font-size: 1.9rem;
     line-height: 1;
     color: #000000;
     letter-spacing: -0.02em;
@@ -90,15 +90,16 @@ const { minimal = false } = Astro.props;
     .cd-val { font-size: 2rem; }
   }
   .cd-lab {
-    font-size: 9px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 13px;
     color: #000000;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-weight: 700;
     margin-top: 6px;
   }
   @media (min-width: 420px) {
-    .cd-lab { font-size: 10px; letter-spacing: 0.1em; }
+    .cd-lab { font-size: 14px; }
   }
   .cd-sep {
     color: rgba(60, 60, 60, 0.6);
