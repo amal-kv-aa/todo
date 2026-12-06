@@ -220,7 +220,7 @@ const { groom, bride } = wedding.couple;
     gap: clamp(10px, 2.2vh, 18px);
     padding: clamp(14px, 3.2vw, 22px) clamp(12px, 3vw, 18px);
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow:
       inset 0 1px 0 0 hsla(0, 0%, 100%, 0.55),
@@ -257,8 +257,8 @@ const { groom, bride } = wedding.couple;
     text-align: center;
     padding: 10px 14px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.7);
     box-shadow: 0 6px 24px rgba(60, 40, 20, 0.12);
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
@@ -372,7 +372,7 @@ const { groom, bride } = wedding.couple;
     font-size: 0.9rem;
     font-weight: 600;
     /* white translucent glass, matching the text cards */
-    background: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.5);
     box-shadow: 0 6px 24px rgba(60, 40, 20, 0.12);
     backdrop-filter: blur(14px) saturate(160%);
@@ -450,6 +450,11 @@ const { groom, bride } = wedding.couple;
     line-height: 1.1;
     color: #000;
     letter-spacing: 0.02em;
+    transition: color 0.35s ease;
+  }
+  /* On tap: the label fades to dark red. */
+  .open-btn.is-lighting .open-title {
+    color: #8B0000;
   }
   @media (prefers-reduced-motion: reduce) {
     .welcome { transition: opacity 0.4s ease; }
