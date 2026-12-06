@@ -47,18 +47,19 @@ const { groom, bride } = wedding.couple;
     </div>
 
     <!-- Invocation: blessing, pinned to the top of the screen -->
-    {wedding.cardBlessing && (
-      <div class="invocation">
-        <p class="blessing">{wedding.cardBlessing.toUpperCase()}</p>
-      </div>
-    )}
-
     <div class="cover-inner">
       <!-- Translucent reading card: holds the texts that sit directly on the
            frame-bg image (invocation, names, invite-line) so they stay legible
            against the painted backdrop. Pills and the open-btn have their own
            surfaces and stay outside this card. -->
       <div class="read-card">
+      <!-- Invocation: blessing, at the top of the names card -->
+      {wedding.cardBlessing && (
+        <div class="invocation">
+          <p class="blessing">{wedding.cardBlessing.toUpperCase()}</p>
+        </div>
+      )}
+
       <!-- Couple names (full names) -->
       <div class="names">
         <h1 class="name silver-glaze">{groom.fullName}</h1>
@@ -214,13 +215,15 @@ const { groom, bride } = wedding.couple;
   .read-card {
     position: relative;
     width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: clamp(10px, 2.2vh, 18px);
     padding: clamp(14px, 3.2vw, 22px) clamp(12px, 3vw, 18px);
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow:
       inset 0 1px 0 0 hsla(0, 0%, 100%, 0.55),
@@ -245,29 +248,19 @@ const { groom, bride } = wedding.couple;
   /* Keep the text above the sheen. */
   .read-card > * { position: relative; z-index: 1; }
 
-  /* Invocation (blessing) — pinned to the top, centred, bold */
+  /* Invocation (blessing) — first line inside the names card, no card of its own */
   .invocation {
-    position: absolute;
-    top: clamp(44px, 8vh, 72px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: calc(100% - 96px);
-    max-width: 380px;
-    z-index: 3;
+    width: 100%;
     text-align: center;
-    padding: 10px 14px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    box-shadow: 0 6px 24px rgba(60, 40, 20, 0.12);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    box-sizing: border-box;
+    padding: 0 4px;
   }
   .blessing {
     font-family: var(--font-serif);
     font-weight: 900;
-    font-size: clamp(0.78rem, 3vw, 1rem);
-    letter-spacing: 0.1em;
+    font-size: clamp(0.6rem, 2.3vw, 0.76rem);
+    letter-spacing: 0.06em;
+    overflow-wrap: anywhere;
     text-transform: uppercase;
     color: #000000;
     line-height: 1.5;
@@ -282,7 +275,7 @@ const { groom, bride } = wedding.couple;
   .invite-line {
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: clamp(0.76rem, 2.5vw, 0.88rem);
+    font-size: clamp(0.64rem, 2.1vw, 0.76rem);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #000000;
@@ -305,7 +298,7 @@ const { groom, bride } = wedding.couple;
     font-weight: 400;
     /* Hero of the cover — generous on larger phones while still fitting
        in a single mobile viewport without scrolling. */
-    font-size: clamp(34px, 10.5vw, 68px);
+    font-size: clamp(26px, 8vw, 44px);
     line-height: 1.1;
     letter-spacing: 0;
     color: var(--ink);
@@ -452,9 +445,36 @@ const { groom, bride } = wedding.couple;
     letter-spacing: 0.02em;
     transition: color 0.35s ease;
   }
-  /* On tap: the label fades to dark red. */
+  /* Tap animation: black fill grows from the centre point, horizontally and
+     vertically, until it covers the whole button (matches LIGHT_DELAY). */
+  .open-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #000000;
+    clip-path: ellipse(0% 0% at 50% 50%);
+    pointer-events: none;
+  }
+  .open-btn.is-lighting {
+    animation: none;
+    border-color: #000000;
+  }
+  .open-btn.is-lighting::before {
+    animation: open-btn-fill 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  @keyframes open-btn-fill {
+    /* 75% x 75% of width/height covers the corners from the centre point. */
+    to { clip-path: ellipse(75% 75% at 50% 50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .open-btn.is-lighting::before { animation: none; clip-path: ellipse(75% 75% at 50% 50%); }
+  }
+  /* Label sits above the fill and turns white so it stays readable on black. */
+  .open-title { position: relative; z-index: 1; }
   .open-btn.is-lighting .open-title {
-    color: #8B0000;
+    color: #ffffff;
+    transition-delay: 0.25s;
   }
   @media (prefers-reduced-motion: reduce) {
     .welcome { transition: opacity 0.4s ease; }
