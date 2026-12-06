@@ -104,11 +104,12 @@ const { groom, bride } = wedding.couple;
         <Countdown minimal />
       </div>
 
-      <!-- Tap to enter button -->
-      <button type="button" class="open-btn" data-open-btn aria-label="Tap to enter the invitation">
-        <span class="open-title">Tap to enter</span>
-      </button>
     </div>
+
+    <!-- Tap to enter button, pinned to the bottom of the cover -->
+    <button type="button" class="open-btn" data-open-btn aria-label="Tap to enter the invitation">
+      <span class="open-title">Tap to enter</span>
+    </button>
   </div>
 </section>
 
@@ -141,11 +142,12 @@ const { groom, bride } = wedding.couple;
     /* Padding is tuned so content sits INSIDE the double-frame border lines
        (the frame-inner inset is 28px on >=420px, 20px on smaller screens);
        otherwise the top row of the invocation visually crosses the frame. */
-    padding: clamp(28px, 6vw, 44px) clamp(32px, 7vw, 48px);
+    padding: clamp(72px, 13vw, 92px) clamp(32px, 7vw, 48px)
+             calc(clamp(64px, 12vw, 80px) + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: clamp(10px, 2.4vh, 20px);
+    gap: clamp(6px, 1.2vh, 10px);
     cursor: pointer;
     user-select: none;
     animation: fade-up 0.9s ease both;
@@ -194,7 +196,7 @@ const { groom, bride } = wedding.couple;
     max-width: 480px;
     /* Centred inside the padded cover so the composition reads as balanced
        between the top and bottom frame lines. */
-    margin: auto;
+    margin: 0 auto clamp(14px, 2.2vh, 22px);
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -244,14 +246,18 @@ const { groom, bride } = wedding.couple;
   /* Keep the text above the sheen. */
   .read-card > * { position: relative; z-index: 1; }
 
-  /* Invocation (blessing) — pinned to the top, centred, bold */
+  /* Invocation (blessing) — sits above the names card, centred, bold */
   .invocation {
-    position: absolute;
-    top: clamp(44px, 8vh, 72px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: calc(100% - 96px);
+    /* In normal flow (not absolute) so it can never overlap the names card. */
+    position: relative;
+    align-self: center;
+    flex-shrink: 0;
+    width: 100%;
     max-width: 380px;
+    /* Auto top margin + button's auto top margin centre this group between
+       the top padding and the pinned button, with only the flex gap between
+       the blessing and names cards. */
+    margin-top: auto;
     z-index: 3;
     text-align: center;
     padding: 10px 14px;
@@ -383,6 +389,10 @@ const { groom, bride } = wedding.couple;
   .open-btn {
     width: 100%;
     max-width: 280px;
+    flex-shrink: 0;
+    align-self: center;
+    margin-top: 0;
+    margin-bottom: auto;
     position: relative;
     display: flex;
     align-items: center;

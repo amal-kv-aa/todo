@@ -136,7 +136,7 @@ export const wedding: WeddingConfig = {
   cardBlessing: 'In the name of Allah, the Most Gracious & the Most Merciful',
 
   music: {
-    src: '/music/audio_wedding.mp3',
+    src: '/music/bg_audio.wav',
     volume: 0.35,
   },
 };

@@ -3,7 +3,6 @@ import { wedding } from '../data/wedding';
 import { weddingDate, mapsDirectionsUrl } from '../data/format';
 import AddToCalendar from './AddToCalendar.astro';
 import InvitationCard from './InvitationCard.astro';
-import Rsvp from './Rsvp.astro';
 
 const { groom, bride } = wedding.couple;
 const mapsUrl = mapsDirectionsUrl();
@@ -117,8 +116,6 @@ const mapsUrl = mapsDirectionsUrl();
     <!-- Invitation Card -->
     <InvitationCard />
 
-    <!-- RSVP (functionality preserved) -->
-    <Rsvp />
 
     <!-- Footer -->
     <footer class="inv-foot glass-pane reveal">
