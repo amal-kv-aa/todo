@@ -271,8 +271,8 @@ const { groom, bride } = wedding.couple;
   .blessing {
     font-family: var(--font-serif);
     font-style: italic;
-    font-weight: 700;
-    font-size: clamp(1.05rem, 4vw, 1.25rem);
+    font-weight: 600;
+    font-size: clamp(1rem, 3.6vw, 1.15rem);
     letter-spacing: 0.02em;
     color: #000000;
     line-height: 1.5;
@@ -344,10 +344,26 @@ const { groom, bride } = wedding.couple;
   /* Names and ampersand in gold. */
   .name.silver-glaze,
   .amp.silver-glaze {
-    background: none;
-    color: #000000;
-    -webkit-text-fill-color: #000000;
-    animation: none;
+    background: linear-gradient(100deg, #8CA86F 0%, #4E6B34 55%, #2E4A1C 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.8px #4E6B34;
+    animation: name-gradient 6s ease-in-out infinite alternate;
+  }
+  /* Button-green gradient names drift through the gradient and glow softly. */
+  @keyframes name-gradient {
+    from { background-position: 0% 0; }
+    to   { background-position: 100% 0; }
+  }
+  @keyframes name-glow {
+    0%, 100% { filter: drop-shadow(0 0 3px rgba(140, 168, 111, 0.3)) drop-shadow(0 0 6px rgba(140, 168, 111, 0.25)); }
+    50%      { filter: drop-shadow(0 0 8px rgba(140, 168, 111, 0.7)) drop-shadow(0 0 16px rgba(140, 168, 111, 0.5)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .name.silver-glaze, .amp.silver-glaze { animation: none; }
   }
 
   /* Info pills */
