@@ -9,7 +9,7 @@ const endISO =
   wedding.endISO
   || new Date(new Date(startISO).getTime() + 3 * 60 * 60 * 1000).toISOString();
 
-const title = `${groom.firstName} & ${bride.firstName} — Ceremony`;
+const title = `${bride.firstName} & ${groom.firstName} — Ceremony`;
 const location = `${wedding.venue.name}, ${wedding.venue.address}`;
 const description = wedding.invitationMessage;
 

@@ -24,23 +24,23 @@ const mapsUrl = mapsDirectionsUrl();
         <span class="hr"></span>
       </div>
       <div class="inv-names">
-        <h1 class="inv-name">{groom.firstName}</h1>
+        <h1 class="inv-name">{bride.firstName}</h1>
         <div class="inv-amp-row" aria-hidden="true">
           <span class="hr-sm"></span>
           <span class="inv-amp">&amp;</span>
           <span class="hr-sm"></span>
         </div>
-        <h1 class="inv-name">{bride.firstName}</h1>
+        <h1 class="inv-name">{groom.firstName}</h1>
       </div>
     </header>
 
-    <!-- Groom & Bride card -->
+    <!-- Bride & Groom card -->
     <article class="couple-card liquid-glass-gold card-inner-frame reveal">
       <div class="person">
-        <p class="person-role">Groom</p>
-        <h3 class="person-name">{groom.fullName}</h3>
-        {groom.parents && <p class="person-parents">{groom.parents}</p>}
-        {groom.family && <p class="person-family">{groom.family}</p>}
+        <p class="person-role">Bride</p>
+        <h3 class="person-name">{bride.fullName}</h3>
+        {bride.parents && <p class="person-parents">{bride.parents}</p>}
+        {bride.family && <p class="person-family">{bride.family}</p>}
       </div>
 
       <div class="couple-divider" aria-hidden="true">
@@ -52,10 +52,10 @@ const mapsUrl = mapsDirectionsUrl();
       </div>
 
       <div class="person">
-        <p class="person-role">Bride</p>
-        <h3 class="person-name">{bride.fullName}</h3>
-        {bride.parents && <p class="person-parents">{bride.parents}</p>}
-        {bride.family && <p class="person-family">{bride.family}</p>}
+        <p class="person-role">Groom</p>
+        <h3 class="person-name">{groom.fullName}</h3>
+        {groom.parents && <p class="person-parents">{groom.parents}</p>}
+        {groom.family && <p class="person-family">{groom.family}</p>}
       </div>
     </article>
 

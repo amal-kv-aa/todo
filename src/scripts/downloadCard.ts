@@ -161,11 +161,11 @@ function render(ctx: CanvasRenderingContext2D, d: CardData) {
   // Great Vibes at 150px has long descenders — the block is sized so the
   // tail of letters like "g"/"y" clears the parents line below rather than
   // kissing it.
-  addBlock(230, (y) => drawWrapped(ctx, d.groom, y + 150, `400 150px ${FONT_SCRIPT}`, COLORS.charcoal, 150, maxW));
-  addBlock(90, (y) => drawWrapped(ctx, d.groomParents, y + 40, `400 30px ${FONT_BODY}`, COLORS.inkMute, 40, maxW));
-  addBlock(140, (y) => drawWrapped(ctx, '&', y + 100, `400 110px ${FONT_SCRIPT}`, COLORS.charcoal, 110, maxW));
   addBlock(230, (y) => drawWrapped(ctx, d.bride, y + 150, `400 150px ${FONT_SCRIPT}`, COLORS.charcoal, 150, maxW));
-  addBlock(90, (y) => drawWrapped(ctx, d.brideParents, y + 40, `400 30px ${FONT_BODY}`, COLORS.inkMute, 40, maxW));
+  if (d.brideParents) addBlock(90, (y) => drawWrapped(ctx, d.brideParents, y + 40, `400 30px ${FONT_BODY}`, COLORS.inkMute, 40, maxW));
+  addBlock(140, (y) => drawWrapped(ctx, '&', y + 100, `400 110px ${FONT_SCRIPT}`, COLORS.charcoal, 110, maxW));
+  addBlock(230, (y) => drawWrapped(ctx, d.groom, y + 150, `400 150px ${FONT_SCRIPT}`, COLORS.charcoal, 150, maxW));
+  if (d.groomParents) addBlock(90, (y) => drawWrapped(ctx, d.groomParents, y + 40, `400 30px ${FONT_BODY}`, COLORS.inkMute, 40, maxW));
   // Divider: hr ✦ hr
   addBlock(80, (y) => {
     const cy = y + 40;
