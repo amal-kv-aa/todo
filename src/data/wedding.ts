@@ -113,10 +113,10 @@ export const wedding: WeddingConfig = {
   tagline:
     "Cordially invite you to grace the occasion of their beloved daughter's Nikah ceremony with your presence.",
 
-  // Sunday, December 20, 2026 · 11:00 AM IST
-  dateISO: '2026-12-20T11:00:00+05:30',
-  endISO: '2026-12-20T14:00:00+05:30',
-  timeLabel: '11:00 AM',
+  // Sunday, December 20, 2026 · 02:00 PM IST
+  dateISO: '2026-12-20T14:00:00+05:30',
+  endISO: '2026-12-20T17:00:00+05:30',
+  timeLabel: '02:00 PM',
 
   venue: {
     name: 'Cholayil Auditorium',
