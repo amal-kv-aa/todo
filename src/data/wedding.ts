@@ -28,7 +28,10 @@ export interface WeddingConfig {
     };
   };
 
-  /** Short line under the names, e.g. "Together with their families". */
+  /** Hosts named under the couple on the welcome screen. Leave "" to hide. */
+  hosts?: string;
+
+  /** Short line under the hosts, e.g. "Cordially invite you …". */
   tagline: string;
 
   /**
@@ -105,8 +108,10 @@ export const wedding: WeddingConfig = {
     },
   },
 
+  hosts: 'Mr. Rasheed Parasseri & Mrs. Salma Chinkly',
+
   tagline:
-    'Together with our families we request the honor of your presence at the wedding ceremony of',
+    "Cordially invite you to grace the occasion of their beloved son's wedding ceremony with your presence.",
 
   // Sunday, December 20, 2026 · 11:00 AM IST
   dateISO: '2026-12-20T11:00:00+05:30',
