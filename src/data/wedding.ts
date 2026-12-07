@@ -100,7 +100,7 @@ export const wedding: WeddingConfig = {
     bride: {
       firstName: 'Shahanaz',
       fullName: 'Shahanaz',
-      parents: '',
+      parents: 'D/o Basheer & Ramla',
       family: '',
     },
   },
