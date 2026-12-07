@@ -47,18 +47,19 @@ const { groom, bride } = wedding.couple;
     </div>
 
     <!-- Invocation: blessing, pinned to the top of the screen -->
-    {wedding.cardBlessing && (
-      <div class="invocation">
-        <p class="blessing">{wedding.cardBlessing.toUpperCase()}</p>
-      </div>
-    )}
-
     <div class="cover-inner">
       <!-- Translucent reading card: holds the texts that sit directly on the
            frame-bg image (invocation, names, invite-line) so they stay legible
            against the painted backdrop. Pills and the open-btn have their own
            surfaces and stay outside this card. -->
       <div class="read-card">
+      <!-- Invocation: blessing, at the top of the names card -->
+      {wedding.cardBlessing && (
+        <div class="invocation">
+          <p class="blessing">{wedding.cardBlessing.toUpperCase()}</p>
+        </div>
+      )}
+
       <!-- Couple names (full names) -->
       <div class="names">
         <h1 class="name silver-glaze">{groom.fullName}</h1>
@@ -105,8 +106,7 @@ const { groom, bride } = wedding.couple;
       </div>
 
     </div>
-
-    <!-- Tap to enter button, pinned to the bottom of the cover -->
+    <!-- Tap to enter button -->
     <button type="button" class="open-btn" data-open-btn aria-label="Join us — open the invitation">
       <span class="open-title">Join us</span>
     </button>
@@ -142,12 +142,12 @@ const { groom, bride } = wedding.couple;
     /* Padding is tuned so content sits INSIDE the double-frame border lines
        (the frame-inner inset is 28px on >=420px, 20px on smaller screens);
        otherwise the top row of the invocation visually crosses the frame. */
-    padding: clamp(72px, 13vw, 92px) clamp(32px, 7vw, 48px)
-             calc(clamp(64px, 12vw, 80px) + env(safe-area-inset-bottom, 0px));
+    padding: clamp(28px, 6vw, 44px) clamp(32px, 7vw, 48px);
+    padding-bottom: clamp(120px, 18vh, 160px);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: clamp(6px, 1.2vh, 10px);
+    gap: clamp(10px, 2.4vh, 20px);
     cursor: pointer;
     user-select: none;
     animation: fade-up 0.9s ease both;
@@ -196,7 +196,7 @@ const { groom, bride } = wedding.couple;
     max-width: 480px;
     /* Centred inside the padded cover so the composition reads as balanced
        between the top and bottom frame lines. */
-    margin: 0 auto clamp(14px, 2.2vh, 22px);
+    margin: auto;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -215,14 +215,16 @@ const { groom, bride } = wedding.couple;
   .read-card {
     position: relative;
     width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: clamp(10px, 2.2vh, 18px);
     padding: clamp(14px, 3.2vw, 22px) clamp(12px, 3vw, 18px);
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow:
       inset 0 1px 0 0 hsla(0, 0%, 100%, 0.55),
       inset 0 -1px 0 0 hsla(0, 0%, 100%, 0.08),
@@ -246,27 +248,12 @@ const { groom, bride } = wedding.couple;
   /* Keep the text above the sheen. */
   .read-card > * { position: relative; z-index: 1; }
 
-  /* Invocation (blessing) — sits above the names card, centred, bold */
+  /* Invocation (blessing) — first line inside the names card, no card of its own */
   .invocation {
-    /* In normal flow (not absolute) so it can never overlap the names card. */
-    position: relative;
-    align-self: center;
-    flex-shrink: 0;
     width: 100%;
-    max-width: 380px;
-    /* Auto top margin + button's auto top margin centre this group between
-       the top padding and the pinned button, with only the flex gap between
-       the blessing and names cards. */
-    margin-top: auto;
-    z-index: 3;
     text-align: center;
-    padding: 10px 14px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    box-shadow: 0 6px 24px rgba(60, 40, 20, 0.12);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    box-sizing: border-box;
+    padding: 0 4px;
   }
   .blessing {
     font-family: var(--font-serif);
@@ -274,7 +261,8 @@ const { groom, bride } = wedding.couple;
     font-weight: 600;
     font-size: clamp(0.85rem, 3vw, 0.95rem);
     letter-spacing: 0.02em;
-    color: #8A6417;
+    overflow-wrap: anywhere;
+    color: #000000;
     line-height: 1.5;
     text-align: center;
     text-wrap: balance;
@@ -290,7 +278,7 @@ const { groom, bride } = wedding.couple;
     font-weight: 600;
     font-size: clamp(1rem, 3.6vw, 1.15rem);
     letter-spacing: 0.02em;
-    color: #9A6F1A;
+    color: #000000;
     line-height: 1.5;
     max-width: 42ch;
     margin: clamp(6px, 1.4vh, 14px) auto;
@@ -302,18 +290,22 @@ const { groom, bride } = wedding.couple;
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
     gap: 2px;
   }
   .name {
     font-family: var(--font-script);
     font-weight: 400;
+    font-style: normal;
     /* Hero of the cover — generous on larger phones while still fitting
        in a single mobile viewport without scrolling. */
-    font-size: clamp(34px, 10.5vw, 68px);
-    line-height: 1.05;
+    font-size: clamp(30px, 9vw, 50px);
+    line-height: 1.1;
     letter-spacing: 0;
     color: var(--ink);
     margin: 0;
+    /* Long names wrap onto a balanced second line instead of spilling
+       past the frame. */
     white-space: normal;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -344,26 +336,32 @@ const { groom, bride } = wedding.couple;
   /* Names and ampersand in gold. */
   .name.silver-glaze,
   .amp.silver-glaze {
-    background: linear-gradient(100deg, #8A6417 0%, #C9972F 28%, #F3D58A 50%, #C9972F 72%, #8A6417 100%);
-    background-size: 200% auto;
+    -webkit-text-stroke: 0.3px #B8892B;
+    color: #B8892B;
+    background: linear-gradient(
+      100deg,
+      #B8892B 35%,
+      #F3D58A 50%,
+      #B8892B 65%
+    );
+    background-size: 250% 100%;
+    background-position: 100% 0;
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
     -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0.8px #A87A1F;
-    animation: name-gradient 6s ease-in-out infinite alternate;
+    animation: name-shade 4s ease-in-out infinite;
   }
-  /* Gold shaded gradient names drift through the gradient and glow softly. */
-  @keyframes name-gradient {
-    from { background-position: 0% 0; }
-    to   { background-position: 100% 0; }
-  }
-  @keyframes name-glow {
-    0%, 100% { filter: drop-shadow(0 0 3px rgba(140, 168, 111, 0.3)) drop-shadow(0 0 6px rgba(140, 168, 111, 0.25)); }
-    50%      { filter: drop-shadow(0 0 8px rgba(140, 168, 111, 0.7)) drop-shadow(0 0 16px rgba(140, 168, 111, 0.5)); }
+  /* Soft light sweep passing through the names. */
+  @keyframes name-shade {
+    0%   { background-position: 100% 0; }
+    60%, 100% { background-position: 0% 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .name.silver-glaze, .amp.silver-glaze { animation: none; }
+    .name.silver-glaze, .amp.silver-glaze {
+      animation: none;
+      background: none;
+      -webkit-text-fill-color: #B8892B;
+    }
   }
 
   /* Info pills */
@@ -379,6 +377,8 @@ const { groom, bride } = wedding.couple;
     gap: 8px;
   }
   .info-pill {
+    font-family: var(--font-serif);
+    font-style: italic;
     height: 52px;
     display: flex;
     align-items: center;
@@ -386,20 +386,20 @@ const { groom, bride } = wedding.couple;
     gap: 8px;
     padding: 0 14px;
     border-radius: 18px;
-    color: #8A6417;
-    font-family: var(--font-serif);
+    color: #000000;
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     /* white translucent glass, matching the text cards */
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     box-shadow: 0 6px 24px rgba(60, 40, 20, 0.12);
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
   }
   .info-pill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .info-pill-full span { white-space: normal; text-align: center; }
-  .pi-ico { width: 14px; height: 14px; flex-shrink: 0; color: #B8892B; }
+  .pi-ico { width: 14px; height: 14px; flex-shrink: 0; color: #000000; }
 
   /* Countdown wrap */
   .count-wrap {
@@ -410,31 +410,22 @@ const { groom, bride } = wedding.couple;
   .open-btn {
     width: 100%;
     max-width: 280px;
-    flex-shrink: 0;
-    align-self: center;
-    margin-top: 0;
-    margin-bottom: auto;
-    position: relative;
+    position: absolute;
+    left: 50%;
+    bottom: clamp(44px, 8vh, 72px);
+    transform: translateX(-50%);
+    z-index: 4;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px 24px;
     border-radius: 999px;
-    /* Lotus-leaf green gradient — matches the deep green of the lotus
-       leaves at the bottom of the frame-bg image, so the CTA feels like
-       it belongs to the illustration. */
-    background: linear-gradient(135deg,
-      #8A6417 0%,
-      #C9972F 28%,
-      #F3D58A 50%,
-      #C9972F 72%,
-      #8A6417 100%);
-    border: 1px solid #A87A1F;
+    background: #EAE4D7;
+    border: 1px solid rgba(60, 50, 30, 0.25);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 244, 210, 0.6),
-      inset 0 -1px 0 0 rgba(70, 45, 5, 0.3),
-      0 10px 32px rgba(201, 151, 47, 0.45),
-      0 2px 8px rgba(0, 0, 0, 0.12);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
+      0 10px 32px rgba(60, 40, 20, 0.22),
+      0 2px 8px rgba(0, 0, 0, 0.1);
     cursor: pointer;
     transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     overflow: hidden;
@@ -443,59 +434,60 @@ const { groom, bride } = wedding.couple;
     animation: open-btn-pulse 2.2s ease-in-out infinite;
   }
   .open-btn:hover {
-    transform: translateY(-1px);
+    transform: translateX(-50%) translateY(-1px);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 244, 210, 0.7),
-      inset 0 -1px 0 0 rgba(70, 45, 5, 0.3),
-      0 14px 40px rgba(201, 151, 47, 0.55),
-      0 2px 10px rgba(0, 0, 0, 0.14);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
+      0 14px 40px rgba(60, 40, 20, 0.3),
+      0 2px 10px rgba(0, 0, 0, 0.12);
   }
   @keyframes open-btn-pulse {
     0%, 100% {
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 244, 210, 0.6),
-        inset 0 -1px 0 0 rgba(70, 45, 5, 0.3),
-        0 10px 32px rgba(201, 151, 47, 0.45),
-        0 0 0 0 rgba(243, 213, 138, 0.6);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
+        0 10px 32px rgba(60, 40, 20, 0.22),
+        0 0 0 0 rgba(234, 228, 215, 0.7);
     }
     60% {
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 244, 210, 0.7),
-        inset 0 -1px 0 0 rgba(70, 45, 5, 0.3),
-        0 12px 36px rgba(201, 151, 47, 0.5),
-        0 0 0 14px rgba(243, 213, 138, 0);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
+        0 12px 36px rgba(60, 40, 20, 0.25),
+        0 0 0 14px rgba(234, 228, 215, 0);
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .open-btn { animation: none; }
   }
-  /* Tap animation: a gold (#D4A937) fill expands from the centre point both horizontally and vertically
-     while the cover is about to flip (duration matches LIGHT_DELAY in app.ts). */
+  .open-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .open-title {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.1;
+    color: #000;
+    letter-spacing: 0;
+    transition: color 0.35s ease;
+  }
+  /* Tap animation: black fill grows from the centre point, horizontally and
+     vertically, until it covers the whole button (matches LIGHT_DELAY). */
   .open-btn::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: #D4A937;
+    background: #B8892B;
     clip-path: ellipse(0% 0% at 50% 50%);
     pointer-events: none;
   }
   .open-btn.is-lighting {
     animation: none;
     border-color: #B8892B;
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
-      0 10px 32px rgba(212, 169, 55, 0.6),
-      0 2px 8px rgba(0, 0, 0, 0.12);
-    transition: box-shadow 0.8s ease, border-color 0.8s ease;
   }
   .open-btn.is-lighting::before {
     animation: open-btn-fill 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-  .open-btn.is-lighting .open-title {
-    color: #2B1D00;
-    text-shadow: none;
-    transition: color 0.5s ease 0.2s;
   }
   @keyframes open-btn-fill {
     /* 75% x 75% of width/height covers the corners from the centre point. */
@@ -504,24 +496,11 @@ const { groom, bride } = wedding.couple;
   @media (prefers-reduced-motion: reduce) {
     .open-btn.is-lighting::before { animation: none; clip-path: ellipse(75% 75% at 50% 50%); }
   }
-  .open-btn:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-  }
-
-  .open-title {
-    position: relative;
-    z-index: 1;
-    font-family: var(--font-script);
-    font-style: normal;
-    font-weight: 400;
-    font-size: 28px;
-    line-height: 1.1;
-    /* White title on the leaf-green button reads strongly and matches the
-       classic "tap me" CTA in traditional invitation sites. */
-    color: #2B1D00;
-    text-shadow: 0 1px 1px rgba(255, 244, 210, 0.5);
-    letter-spacing: 0;
+  /* Label sits above the fill and turns white so it stays readable on black. */
+  .open-title { position: relative; z-index: 1; }
+  .open-btn.is-lighting .open-title {
+    color: #ffffff;
+    transition-delay: 0.25s;
   }
   @media (prefers-reduced-motion: reduce) {
     .welcome { transition: opacity 0.4s ease; }

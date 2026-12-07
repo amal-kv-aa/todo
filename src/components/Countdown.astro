@@ -11,23 +11,31 @@ const { minimal = false } = Astro.props;
 <div class={`countdown ${minimal ? 'countdown--minimal' : ''}`} data-target={weddingDate.iso} aria-live="polite">
   <div class="cd-row" data-cd-live>
     <div class="cd-cell">
-      <div class="cd-box"><span class="cd-val" data-days>00</span></div>
-      <span class="cd-lab">Days</span>
+      <div class="cd-box">
+        <span class="cd-val" data-days>00</span>
+        <span class="cd-lab">Days</span>
+      </div>
     </div>
     <span class="cd-sep">:</span>
     <div class="cd-cell">
-      <div class="cd-box"><span class="cd-val" data-hours>00</span></div>
-      <span class="cd-lab">Hours</span>
+      <div class="cd-box">
+        <span class="cd-val" data-hours>00</span>
+        <span class="cd-lab">Hours</span>
+      </div>
     </div>
     <span class="cd-sep">:</span>
     <div class="cd-cell">
-      <div class="cd-box"><span class="cd-val" data-minutes>00</span></div>
-      <span class="cd-lab">Minutes</span>
+      <div class="cd-box">
+        <span class="cd-val" data-minutes>00</span>
+        <span class="cd-lab">Minutes</span>
+      </div>
     </div>
     <span class="cd-sep">:</span>
     <div class="cd-cell">
-      <div class="cd-box"><span class="cd-val" data-seconds>00</span></div>
-      <span class="cd-lab">Seconds</span>
+      <div class="cd-box">
+        <span class="cd-val" data-seconds>00</span>
+        <span class="cd-lab">Seconds</span>
+      </div>
     </div>
   </div>
 
@@ -53,36 +61,36 @@ const { minimal = false } = Astro.props;
     .cd-row { gap: 12px; }
   }
 
-  /* The whole cell (number + label) sits on one frosted card so the label
-     stays readable over the busy background. */
   .cd-cell {
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+  .cd-box {
     width: 64px;
-    padding: 10px 0 8px;
+    height: 74px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    flex-direction: column;
+    gap: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     box-shadow: 0 6px 24px rgba(60, 40, 20, 0.12);
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
   }
-  .cd-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
   @media (min-width: 420px) {
-    .cd-cell { width: 74px; padding: 12px 0 10px; }
+    .cd-box { width: 74px; height: 84px; }
   }
 
   .cd-val {
     font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 1.9rem;
+    font-weight: 600;
+    font-size: 1.7rem;
     line-height: 1;
-    color: #8A6417;
+    color: #000000;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
@@ -90,21 +98,21 @@ const { minimal = false } = Astro.props;
     .cd-val { font-size: 2rem; }
   }
   .cd-lab {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 13px;
-    color: #A87A1F;
-    letter-spacing: 0.02em;
-    font-weight: 700;
-    margin-top: 6px;
+    font-size: 9px;
+    color: #000000;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 1;
   }
   @media (min-width: 420px) {
-    .cd-lab { font-size: 14px; }
+    .cd-lab { font-size: 10px; }
   }
   .cd-sep {
     color: rgba(60, 60, 60, 0.6);
     font-family: var(--font-serif);
     font-size: 1rem;
+    margin-bottom: 0;
     user-select: none;
   }
 
