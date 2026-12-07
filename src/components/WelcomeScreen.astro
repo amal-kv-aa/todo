@@ -72,7 +72,10 @@ const { groom, bride } = wedding.couple;
       </div>
 
       <!-- Family invitation line (after the names) -->
-      <p class="invite-line">{wedding.tagline}</p>
+      <div class="invite">
+        {wedding.hosts && <p class="invite-hosts">{wedding.hosts}</p>}
+        <p class="invite-line">{wedding.tagline}</p>
+      </div>
       </div>
 
       <!-- Three glass pills: date, time, venue -->
@@ -272,6 +275,17 @@ const { groom, bride } = wedding.couple;
   /* Family invitation line, between names and pills. Generous top/bottom
      margin so it isn't cramped against the bride name above or the pills
      below — reads as its own measured line of greeting. */
+  .invite {
+    margin: clamp(6px, 1.4vh, 14px) auto;
+  }
+  .invite-hosts {
+    font-family: var(--font-script);
+    font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+    color: #000000;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
   .invite-line {
     font-family: var(--font-serif);
     font-style: italic;
@@ -281,7 +295,7 @@ const { groom, bride } = wedding.couple;
     color: #000000;
     line-height: 1.5;
     max-width: 42ch;
-    margin: clamp(6px, 1.4vh, 14px) auto;
+    margin: 0 auto;
     text-align: center;
   }
 
